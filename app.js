@@ -175,7 +175,7 @@ function layout(s) {
     const top = logoBot + GAP;
     out.date = { sz, baselines: dateLines.map((_, i) => top + ch + i * step) };
   }
-  // ---- Side note: tucked into the free space beside the dog's silhouette
+  // ---- Side note: tucked into the free space beside Dahli's silhouette
   if (sideLines.length) {
     const ext = logoExtents(logoH);
     const right = s.sideSide === 'right';
@@ -314,7 +314,7 @@ async function refresh() {
   const L = render(cv, s, s.dpi);
   drawGuides(s);
   const wIn = 2 + 2 * s.bleed;
-  const warn = L.side && !L.side.fits ? ' · side note is too long for the space beside the dog' : '';
+  const warn = L.side && !L.side.fits ? ' · side note is too long for the space beside Dahli' : '';
   $('meta').textContent = `${wIn.toFixed(3)}″ × ${wIn.toFixed(3)}″ with bleed · ${cv.width}×${cv.height}px @ ${s.dpi} dpi${warn}`;
 }
 FIELDS.forEach(id => { $(id).addEventListener('input', schedule); $(id).addEventListener('change', schedule); });
