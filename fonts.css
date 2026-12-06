@@ -1,0 +1,12 @@
+@font-face{font-family:'Forum';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/forum-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/cinzel-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Marcellus';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/marcellus-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant SC';font-weight:300;font-style:normal;font-display:swap;src:url(fonts/cormorant-sc-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/archivo-narrow-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/archivo-narrow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/archivo-narrow-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Roboto Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/roboto-condensed-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Roboto Condensed';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/roboto-condensed-latin-700-normal.woff2) format('woff2')}
