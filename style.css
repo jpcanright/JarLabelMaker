@@ -18,10 +18,13 @@ input[type=file]{width:100%;margin-top:3px;font-size:12px;font-weight:400}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .check{display:flex;gap:8px;align-items:center;font-weight:400}
 .hint{margin:6px 0 0;font-size:12px;color:var(--muted)}
-.buttons{display:flex;gap:8px;margin-top:12px}
+.buttons{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.buttons button{min-height:44px}
+.buttons button.primary{flex:1 1 40%}
+.buttons button.quiet{margin-left:0}
 button{font:inherit;font-weight:600;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff;flex:1}
-button.quiet{margin-left:auto;color:var(--muted);font-weight:400}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.quiet{color:var(--muted);font-weight:400}
 button:hover{filter:brightness(.97)}
 .preview{position:sticky;top:12px;text-align:center}
 .stage{background:#e6e2d8;border-radius:12px;padding:24px;display:flex;justify-content:center}

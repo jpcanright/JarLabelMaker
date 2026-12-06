@@ -315,6 +315,7 @@ async function refresh() {
   drawGuides(s);
   const wIn = 2 + 2 * s.bleed;
   const warn = L.side && !L.side.fits ? ' · side note is too long for the space beside Dahli' : '';
+  prepareShare();
   $('meta').textContent = `${wIn.toFixed(3)}″ × ${wIn.toFixed(3)}″ with bleed · ${cv.width}×${cv.height}px @ ${s.dpi} dpi${warn}`;
 }
 FIELDS.forEach(id => { $(id).addEventListener('input', schedule); $(id).addEventListener('change', schedule); });
@@ -352,6 +353,42 @@ $('download').addEventListener('click', async () => {
   a.download = `jar-label-${slug(s.title)}-${s.dpi}dpi.png`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+
+/* Share: native share sheet on phones/tablets (HTTPS needed, which GitHub Pages provides).
+   The PNG is prepared shortly after each edit so the click can share immediately; some
+   browsers (notably iOS Safari) only allow sharing right after a tap. */
+let shareCache = null, shareTimer = null;
+const stateKey = () => JSON.stringify(getState()) + (CUSTOM ? CUSTOM.label : '');
+function prepareShare() {
+  clearTimeout(shareTimer);
+  shareTimer = setTimeout(async () => {
+    const key = stateKey();
+    try { const r = await exportBlob(); shareCache = { key, blob: r.blob, s: r.s }; } catch (e) { shareCache = null; }
+  }, 350);
+}
+function pngFile(blob, s) {
+  return new File([blob], `jar-label-${slug(s.title)}-${s.dpi}dpi.png`, { type: 'image/png' });
+}
+$('share').addEventListener('click', async () => {
+  const btn = $('share');
+  let r = shareCache && shareCache.key === stateKey() ? shareCache : null;
+  if (!r) { const e = await exportBlob(); r = { blob: e.blob, s: e.s }; }
+  const file = pngFile(r.blob, r.s);
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: 'Jar label' });
+      return;
+    }
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;   // user closed the share sheet
+  }
+  // Fallback for browsers without file sharing: download instead
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(r.blob); a.download = file.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  const old = btn.textContent; btn.textContent = 'Saved as download'; setTimeout(() => { btn.textContent = old; }, 2000);
 });
 
 $('print').addEventListener('click', async () => {
